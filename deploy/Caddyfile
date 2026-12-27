@@ -1,0 +1,15 @@
+
+# TaraBuilder: a building-block game for kids. Static files, open to anyone with the address.
+blocks.mxquant.duckdns.org {
+	root * /srv/tarabuilder
+	encode zstd gzip
+	header / Cache-Control "no-cache"
+	header /assets/* Cache-Control "public, max-age=31536000, immutable"
+	header X-Robots-Tag "noindex, nofollow"
+	header X-Content-Type-Options nosniff
+	file_server
+}
+
+http://blocks.mxquant.duckdns.org {
+	redir https://blocks.mxquant.duckdns.org{uri} 301
+}
